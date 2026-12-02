@@ -7,12 +7,11 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
+
 export class App {
-  holaMensaje: string;
-  constructor(){
-    this.holaMensaje = "Hola, desde el componente"
-  }
-  sayHola(){
-    alert("Hola desde el metodo");
+  holaMensaje = 'Hola, desde el componente';
+
+  sayHola() {
+    console.log('Hola desde el metodo pedazo subnormal');
   }
 }
