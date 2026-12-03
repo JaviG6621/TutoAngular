@@ -9,4 +9,14 @@ import { Item } from '../models/itemModel';
   styleUrl: './pedidos.css',
   templateUrl: './pedidos.html',
 })
-export class Pedidos {}
+export class Pedidos {
+  public orders: ItemOrder[];
+  public itemsInSelectedOrders: Item[];
+
+  constructor(){
+    this.orders = orders;
+  }
+  public viewDetails(order: Order){
+    this.itemsInSelectedOrders = order.getItemsOrdered();
+  }
+}
