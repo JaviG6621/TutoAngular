@@ -1,1 +1,56 @@
-<p>pedidos works!</p>
+<h3>Orders</h3>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Order</th>
+      <th>Order Date</th>
+      <th>Delivery Status</th>
+      <th>Date of Delivery</th>
+      <th>Total Price</th>
+      <th>View Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (order of orders; track order.orderId) {
+      <tr>
+        <td>{{ order.orderId }}</td>
+        <td>{{ order.orderDate | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ order.getDeliveryStatus() }}</td>
+        <td>{{ order.deliveryDate | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ order.totalPrice(catalog) }}</td>
+        <td>
+          <button type="button" class="btn btn-link" (click)="viewDetails(order)">
+            View Details
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+@if (itemsInSelectedOrders; as selectedItems) {
+  <div>
+    <h4>Items Ordered</h4>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Item Id</th>
+          <th>Name</th>
+          <th>Unit Price</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of selectedItems; track item.itemId) {
+          <tr>
+            <td>{{ item.itemId }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.unitPrice }}</td>
+            <td>{{ item.category }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

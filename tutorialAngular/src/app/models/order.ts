@@ -1,4 +1,4 @@
-import ItemOrder from './orderModel';
+import { ItemOrder }  from './orderModel';
 import { Item } from './itemModel'; // Ajusta la ruta y el nombre de exportación según tu modelo Item
 
 export class Order {

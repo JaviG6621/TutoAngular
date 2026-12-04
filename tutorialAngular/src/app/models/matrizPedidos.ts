@@ -1,3 +1,5 @@
+import { Order } from './order';
+
 export const orders: Order[] = [];
 
 orders.push(new Order(1, new Date("2016-04-20"), true, new Date("2016-04-22"), [

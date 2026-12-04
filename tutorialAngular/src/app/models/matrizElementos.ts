@@ -1,3 +1,5 @@
+import { Item } from './itemModel';
+
 export var items: Item[] = [];
 items.push({ itemId: "I001", name: "Trimmer", unitPrice: 1700, category: "cosmetics" });
 items.push({ itemId: "I002", name: "Hair Dryer", unitPrice: 2400, category: "cosmetics" });

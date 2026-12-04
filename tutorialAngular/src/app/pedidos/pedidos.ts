@@ -1,22 +1,22 @@
 import { Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Order } from '../models/order';
-import { ItemOrder } from '../models/orderModel';
 import { Item } from '../models/itemModel';
+import { orders } from '../models/matrizPedidos'; // Ajusta la ruta a donde tengas tu array `orders`
+import { items } from '../models/matrizElementos';  // Ajusta la ruta a donde tengas tu array `items`
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-pedidos',
   styleUrl: './pedidos.css',
   templateUrl: './pedidos.html',
 })
 export class Pedidos {
-  public orders: ItemOrder[];
-  public itemsInSelectedOrders: Item[];
+  public orders: Order[] = orders;
+  public catalog: Item[] = items;
+  public itemsInSelectedOrders: Item[] | null = null;
 
-  constructor(){
-    this.orders = orders;
-  }
-  public viewDetails(order: Order){
-    this.itemsInSelectedOrders = order.getItemsOrdered();
+  public viewDetails(order: Order): void {
+    this.itemsInSelectedOrders = order.getItemsOrdered(this.catalog);
   }
 }
