@@ -6,4 +6,9 @@ import { Component } from '@angular/core';
   styleUrl: './compo1.css',
   templateUrl: './compo1.html',
 })
-export class Compo1 {}
+export class Compo1 {
+  texto: string;
+  saludar(){
+    this.texto = "Comeme los collons";
+  }
+}
