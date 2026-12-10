@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Compo1 } from './componentes/compo1/compo1';
+import { CmpProp } from './cmp-prop/cmp-prop';
+
 
 @Component({
-  imports: [RouterOutlet, Compo1],
+  imports: [RouterOutlet, CmpProp],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
