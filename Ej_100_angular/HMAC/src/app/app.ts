@@ -10,4 +10,10 @@ import { Compo1 } from './decorador/compo1/compo1';
 })
 export class App {
   title = "Hola Mundo Pedazo de Mierda Retrasado mental";
+  valor1:string = "10";
+  valor2:string = "20";
+  resultadoP: number;
+  captaResultado(event){
+    this.resultadoP = event;
+  }
 }
