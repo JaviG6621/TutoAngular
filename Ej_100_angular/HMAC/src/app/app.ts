@@ -11,10 +11,5 @@ import { FormsModule } from '@angular/forms';
 })
 export class App {
   title = "Hola Mundo Pedazo de Mierda Retrasado mental";
-  valor1:string = "10";
-  valor2:string = "20";
-  resultadoP: number;
-  captaResultado(event){
-    this.resultadoP = event;
-  }
+  salidaPadre: string = "";
 }

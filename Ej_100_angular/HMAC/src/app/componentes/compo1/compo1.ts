@@ -1,25 +1,44 @@
-import { Component, Input, Output, EventEmitter, AfterContentChecked } from '@angular/core';
+import { Component, OnInit, SimpleChanges, Input, OnChanges, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-compo1',
   styleUrl: './compo1.css',
   templateUrl: './compo1.html',
 })
 export class Compo1 {
-  @Input() valor1: string;
-  @Input() valor2: string;
-  aux1: number;
-  aux2: number;
-
-  @Output()
-  envRes: EventEmitter<number> = new EventEmitter<number>;
-  ngAfterContentChecked(){
-    this.aux1 = parseFloat(this.valor1);
-    this.aux2 = parseFloat(this.valor2);
+  @Input() entradaHijo: string = "";
+  contador: number = 0;
+  constructor(){}
+  ngOnInit(){
+    this.mostrar("pasa por ngOninit")
   }
-  suma(){this.envRes.emit(this.aux1 + this.aux2)}
-  resta(){this.envRes.emit(this.aux1 - this.aux2)}
-  multiplica(){this.envRes.emit(this.aux1 * this.aux2)}
-  divide(){this.envRes.emit(this.aux1 / this.aux2)}
+  ngOnChanges(cambios: SimpleChanges){
+    for(let propiedad in cambios){
+      let cambio = cambios[propiedad];
+      let actual = JSON.stringify(cambio.currentValue)
+      let anterior = JSON.stringify(cambio.previousValue);
+      this.mostrar("Pasa por ngOnChanges.propiedad ("+ propiedad + ")valor actual("+ actual +")valor anterior("+ anterior +")");
+    }
+  }
+  ngDoCheck(){
+    this.mostrar("pasa por ngDoCheck");
+  }
+  ngAfterContentInit(){
+    this.mostrar("pasa por ngAfterContentInit");
+  }
+  ngAfterContentChecked(){
+    this.mostrar("pasa por ngAfterContentChecked");
+  }
+  ngAfterViewInit(){
+    this.mostrar("pasa por ngAfterViewInit");
+  }
+  ngAfterViewChecked(){
+    this.mostrar("pasa por ngAfterViewChecked");
+  }
+  public mostrar(texto: string){
+    this.contador += 1;
+    console.log(this.contador + "-" + texto);
+  }
 }
