@@ -1,58 +1,41 @@
 <h1>{{ title }}</h1>
 
-<h1>{{ title }}</h1>
-
-<button type="button" class="btn btn-success tamB" (click)="grupo1 = !grupo1">
-  Grupo1. (grupo1 = {{ grupo1 }})
-</button><br>
-
-@if (grupo1) {
-  <div class="uno">
-    Grupo1.<br>
-
-    <button type="button" class="btn btn-primary tamB" (click)="subgrupo11 = !subgrupo11">
-      Subgrupo11. (subgrupo11 = {{ subgrupo11 }})
-    </button><br>
-
-    @if (subgrupo11) {
-      <div class="dos">Subgrupo11<br></div>
+<div class="container-bg">
+  Valor Seleccionado:
+  @switch (opcion) {
+    @case ('A') {
+      <div class="container text-success">
+        Ha elegido la opción <b>A</b>
+      </div>
     }
-
-    <button type="button" class="btn btn-primary tamB" (click)="subgrupo12 = !subgrupo12">
-      Subgrupo12. (subgrupo12 = {{ subgrupo12 }})
-    </button><br>
-
-    @if (subgrupo12) {
-      <div class="dos">Subgrupo12<br></div>
+    @case ('B') {
+      <div class="container text-success">
+        Ha elegido la opción <b>B</b>
+      </div>
     }
-  </div>
-}
+    @case ('C') {
+      <div class="container text-success">
+        Ha elegido la opción <b>C</b>
+      </div>
+    }
+    @default {
+      <div class="container text-danger">
+        Sin selección
+      </div>
+    }
+  }
+</div>
+
+<div class="container">
+  <button type="button" class="btn btn-primary btn-lg" (click)="opcion = 'A'">A</button>
+  <button type="button" class="btn btn-primary" (click)="opcion = 'B'">B</button>
+  <button type="button" class="btn btn-primary btn-sm" (click)="opcion = 'C'">C</button>
+</div>
+
 <br>
 
-<button type="button" class="btn btn-success tamB" (click)="grupo2 = !grupo2">
-  Grupo2. (grupo2 = {{ grupo2 }})
-</button><br>
-
-@if (grupo2) {
-  <div class="uno">
-    Grupo2.<br>
-
-    <button type="button" class="btn btn-primary tamB" (click)="subgrupo21 = !subgrupo21">
-      Subgrupo21. (subgrupo21 = {{ subgrupo21 }})
-    </button><br>
-
-    @if (subgrupo21) {
-      <div class="dos">Subgrupo21<br></div>
-    }
-
-    <button type="button" class="btn btn-primary tamB" (click)="subgrupo22 = !subgrupo22">
-      Subgrupo22. (subgrupo22 = {{ subgrupo22 }})
-    </button><br>
-
-    @if (subgrupo22) {
-      <div class="dos">Subgrupo22<br></div>
-    }
-  </div>
-}
+<div class="container-bg2">
+  <h5>Botón pulsado: {{ opcion }}</h5>
+</div>
 
 <router-outlet />
