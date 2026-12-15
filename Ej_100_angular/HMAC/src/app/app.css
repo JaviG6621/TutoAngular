@@ -1,10 +1,14 @@
-div {
-    width: 250px;
-    padding: 20px;
-    display: block;
-    text-align: center;
+.uno {
+    border: 3px solid #F00;
+    background-color: lightblue;
 }
 
-.padre {background: #abe4b8;}
-.hijo {background: #5af0f0;}
-.tamB {height: 53px; width: 53px; font-size: 20px;}
+.dos {
+    border: medium double #369;
+    background-color: yellow;
+}
+
+tamB {
+    height: 40px;
+    width: 300px;
+}
