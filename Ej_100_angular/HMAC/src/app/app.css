@@ -1,7 +1,15 @@
-.bg {
-    background-color: rgb(0, 255, 21);
+.div1 {
+    border-top: 10px solid blue;
+    border-bottom: 5px solid red;
+    height: 120px;
+    width: 70%;
+    background-color: #A9E2F3;
 }
 
-.bg2 {
-    background-color: rgb(255, 80, 203);
+.div2 {
+    border: 10px solid green;
+    height: 100px;
+    width: 70%;
+    background-color: #58FA58;
+    text-align: center;
 }

@@ -10,16 +10,19 @@ import {FormsModule } from '@angular/forms';
 })
 export class App {
   title = "Directiva ngSwitch";
-  nombre = '';
-  nombre2 = '';
-  
-  cambiaNombre(){
-    this.nombre = this.nombre.toLowerCase();
-    this.nombre2 = this.nombre2.toUpperCase()
-  }
+  color = 'blue';
+  hayLetraGrande: boolean = false;
+  hayColorFondo: boolean = false;
+  hayLetraColor: boolean = false;
+  hayLetraItalica: boolean = false;
 
-  cambiaNombre2(){
-    this.nombre = this.nombre.toUpperCase();
-    this.nombre2 = this.nombre2.toLowerCase()
+  defineEstilos(){
+    let styles = {
+      'font-size': this.hayLetraGrande ? '300%' : 'initial',
+      'background-color': this.hayColorFondo ? '#58FA58' : '#FFFFFF',
+      'color': this.hayLetraColor ? 'red' : 'black',
+      'font-style': this.hayLetraItalica ? 'italic' : 'normal',
+    };
+    return styles
   }
 }

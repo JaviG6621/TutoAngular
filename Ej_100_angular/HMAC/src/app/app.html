@@ -1,13 +1,13 @@
 <h1>{{ title }}</h1>
-<div class="container bg">
-  <br>
-  <input class="form-control" [(ngModel)]="nombre" (keyup)="cambiaNombre()"><br>
-  <input class="form-control" [(ngModel)]="nombre2" (keyup)="cambiaNombre2()"><br>
+<div class="container" [style]="{'color': color, 'font-weight': 'bold', 'font-size': '150%'}">
+  Texto2
+</div>
+<div class="container div1">
+  <input type="checkbox" name="hayLetraGrande" [(ngModel)]="hayLetraGrande">Tamaño<br>
+  <input type="checkbox" name="hayColorFondo" [(ngModel)]="hayColorFondo">Fondo<br>
+  <input type="checkbox" name="hayLetraColor" [(ngModel)]="hayLetraColor">Color<br>
+  <input type="checkbox" name="hayLetraItalica" [(ngModel)]="hayLetraItalica">Letra<br>
 </div>
 <br>
-@if(nombre){
-  <div class="container-bg">
-    <h3>Hola {{ nombre }} / {{ nombre2 }}</h3>
-  </div>
-}
+<div class="container div2" [style]="defineEstilos()">Texto</div>
 <router-outlet />
