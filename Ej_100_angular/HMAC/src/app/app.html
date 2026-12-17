@@ -1,13 +1,44 @@
 <h1>{{ title }}</h1>
-<div class="container" [style]="{'color': color, 'font-weight': 'bold', 'font-size': '150%'}">
-  Texto2
+
+<div class="container" style="text-align: center;">
+  <button
+    type="button"
+    class="btn btn-success tamB"
+    (click)="mostrar = !mostrar; pares = true; impares = true">
+    Mostrar. (mostrar = {{ mostrar }})
+  </button>
+  <br><br>
 </div>
-<div class="container div1">
-  <input type="checkbox" name="hayLetraGrande" [(ngModel)]="hayLetraGrande">Tamaño<br>
-  <input type="checkbox" name="hayColorFondo" [(ngModel)]="hayColorFondo">Fondo<br>
-  <input type="checkbox" name="hayLetraColor" [(ngModel)]="hayLetraColor">Color<br>
-  <input type="checkbox" name="hayLetraItalica" [(ngModel)]="hayLetraItalica">Letra<br>
-</div>
-<br>
-<div class="container div2" [style]="defineEstilos()">Texto</div>
+
+@if (mostrar) {
+  <div class="container divBg">
+    <input type="checkbox" [(ngModel)]="pares" name="pares">
+    <span [class.activo]="pares">Pares</span><br>
+
+    <input type="checkbox" [(ngModel)]="impares" name="impares">
+    <span [class.inactivo]="impares">Impares</span>
+
+    @for (numero of numeros; track $index; let i = $index) {
+      @switch (numero % 2) {
+        @case (0) {
+          @if (pares) {
+            <div class="list-group-item-info">
+              <span [style]="{ 'color': colorPar }">{{ i + 1 }}</span>
+              Número: {{ numero }}
+            </div>
+          }
+        }
+        @case (1) {
+          @if (impares) {
+            <div class="list-group-item-info">
+              <span [style]="{ 'color': colorImpar }">{{ i + 1 }}</span>
+              Número: {{ numero }}
+            </div>
+          }
+        }
+      }
+    }
+  </div>
+}
+
 <router-outlet />

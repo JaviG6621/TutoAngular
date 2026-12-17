@@ -1,28 +1,24 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {FormsModule } from '@angular/forms';
+import { NgClass } from '@angular/common';
 
 @Component({
-  imports: [RouterOutlet, FormsModule],
+  imports: [RouterOutlet, FormsModule, NgClass],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
   title = "Directiva ngSwitch";
-  color = 'blue';
-  hayLetraGrande: boolean = false;
-  hayColorFondo: boolean = false;
-  hayLetraColor: boolean = false;
-  hayLetraItalica: boolean = false;
-
-  defineEstilos(){
-    let styles = {
-      'font-size': this.hayLetraGrande ? '300%' : 'initial',
-      'background-color': this.hayColorFondo ? '#58FA58' : '#FFFFFF',
-      'color': this.hayLetraColor ? 'red' : 'black',
-      'font-style': this.hayLetraItalica ? 'italic' : 'normal',
-    };
-    return styles
+  mostrar = false;
+  numeros: number[] = [1,2,3,4,5,6];
+  pares: boolean = true;
+  impares: boolean = true;
+  colorPar = 'blue';
+  colorImpar = 'red';
+  clActividad(valor){
+    let classes = {activo: valor, inactivo: !valor};
+    return classes
   }
 }
