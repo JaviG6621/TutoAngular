@@ -1,44 +1,11 @@
 <h1>{{ title }}</h1>
 
-<div class="container" style="text-align: center;">
-  <button
-    type="button"
-    class="btn btn-success tamB"
-    (click)="mostrar = !mostrar; pares = true; impares = true">
-    Mostrar. (mostrar = {{ mostrar }})
-  </button>
-  <br><br>
-</div>
+<p>Fecha (sin pipe) {{ fecha1 }}</p>
+<p>Fecha (DatePipe) {{ fecha1 | date}}</p>
 
-@if (mostrar) {
-  <div class="container divBg">
-    <input type="checkbox" [(ngModel)]="pares" name="pares">
-    <span [class.activo]="pares">Pares</span><br>
+<p>Fecha (DatePipe con '{{ formatoFecha }}') : {{ fecha1 | date: formatoFecha }}</p>
+<button (click)="cambiarFormatoFecha()">Cambiar Formato</button>
 
-    <input type="checkbox" [(ngModel)]="impares" name="impares">
-    <span [class.inactivo]="impares">Impares</span>
-
-    @for (numero of numeros; track $index; let i = $index) {
-      @switch (numero % 2) {
-        @case (0) {
-          @if (pares) {
-            <div class="list-group-item-info">
-              <span [style]="{ 'color': colorPar }">{{ i + 1 }}</span>
-              Número: {{ numero }}
-            </div>
-          }
-        }
-        @case (1) {
-          @if (impares) {
-            <div class="list-group-item-info">
-              <span [style]="{ 'color': colorImpar }">{{ i + 1 }}</span>
-              Número: {{ numero }}
-            </div>
-          }
-        }
-      }
-    }
-  </div>
-}
+<p>Fecha (DatePipe con 'FullDate' y 'UpperCasePipe'): {{ fecha1 | date:  'fullDate' | uppercase }}</p>
 
 <router-outlet />
