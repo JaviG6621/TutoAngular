@@ -1,6 +1,7 @@
 <h1>{{ title }}</h1>
-
-<app-compo1></app-compo1>
-<br>
-<app-compo2></app-compo2>
+<p>Contador: {{ fechas | purosImpuros }}</p>
+<button (click)="anadirFecha()">Añadir Fecha</button>
+@for(fecha of fechas; track $index){
+    <p>{{ fecha | date: 'medium' }}</p>
+}
 <router-outlet />
