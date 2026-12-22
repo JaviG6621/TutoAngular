@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UpperCasePipe } from '@angular/common';
+import { Libro } from '../../modelos/libromodel';
+import { LIBROS } from '../../datos/mocks';
 
 @Component({
   imports: [UpperCasePipe],
@@ -8,15 +10,9 @@ import { UpperCasePipe } from '@angular/common';
   templateUrl: './compo1.html',
 })
 export class Compo1 implements OnInit{
-  libros = [{
-    "id": "1",
-    "titulo": "El Quijote",
-    "autor": "Cervantes",
-  },{
-    "id": "2",
-    "titulo": "El Hobbit",
-    "autor": "Tolken",
-  }]
+  novelas: Libro[];
 
-  ngOnInit(){}
+  ngOnInit(){
+    this.novelas = LIBROS;
+  }
 }
