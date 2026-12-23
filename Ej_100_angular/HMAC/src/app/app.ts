@@ -1,13 +1,19 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Compo1 } from './componentes/compo1/compo1';
+
+
 
 @Component({
-  imports: [RouterOutlet, Compo1],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  title = 'Datos Simulados';
+  title = 'Animación';
+  estado: string = 'inactivo';
+
+  cambioEstado(){
+    this.estado = (this.estado === 'activo') ? 'inactivo' : 'activo';
+  }
 }
