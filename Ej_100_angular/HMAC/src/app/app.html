@@ -10,4 +10,14 @@
   </div>
 </div>
 
+<div class="container">
+  <div
+    class="cubo"
+    [class.manana]="cambio === 'manana'"
+    (click)="cambiaColor()"
+  >
+    <h2>PRR</h2>
+  </div>
+</div>
+
 <router-outlet />
