@@ -12,5 +12,20 @@ import { CurrencyPipe } from '@angular/common';
 })
 export class App {
   title = 'Data Binding';
-  libro = {"titulo": "Hamlet", "autor": "William Shackespeare", "precio": 22.00, "stock": 5, "cantidad": 0, "imagen": '/aim-onemptied.jpg'}
+  libro = {"titulo": "Hamlet", "autor": "William Shackespeare", "precio": 22.00, "stock": 10, "cantidad": 5, "imagen": '/aim-one.jpg'}
+
+  downCantidad(libro){
+    if(libro.cantidad > 0)
+      libro.cantidad--;
+  }
+
+  upCantidad(libro){
+    if(libro.cantidad < libro.stock){
+      libro.cantidad++;
+    }
+  }
+
+  getCoord(event) {
+    console.log(event.clientX, event.clientY);
+  }
 }
