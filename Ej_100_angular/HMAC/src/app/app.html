@@ -1,22 +1,15 @@
 <h1>{{ title }}</h1>
 
-<div class="container">
-  <div
-    class="caja"
-    [class.activo]="estado === 'activo'"
-    (click)="cambioEstado()"
-  >
-    <h2>JAG</h2>
-  </div>
-</div>
-
-<div class="container">
-  <div
-    class="cubo"
-    [class.manana]="cambio === 'manana'"
-    (click)="cambiaColor()"
-  >
-    <h2>PRR</h2>
+<div class="container-fluid">
+  <div class="card" style="width: 20rem;">
+    <div class="card-body">
+      <h4 class="card-title">{{ libro.titulo }}</h4>
+      <h6 class="card-subtitle mb-2 text-body-secondary">{{ libro.autor }}</h6>
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">Unidades disponibles: {{ libro.stock }}</li>
+      <li class="list-group-item">Precio: {{ libro.precio | currency:'EUR':'symbol' }}</li>
+    </ul>
   </div>
 </div>
 
