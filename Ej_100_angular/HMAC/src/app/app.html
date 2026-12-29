@@ -7,16 +7,15 @@
       <h6 class="card-subtitle mb-2 text-body-secondary">{{ libro.autor }}</h6>
     </div>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">Unidades disponibles: {{ libro.stock }}</li>
       <li class="list-group-item">Precio: {{ libro.precio | currency:'EUR':'symbol' }}</li>
       <li class="list-group-item" [class.aviso]="libro.stock == 0">Unidades Disponibles: {{ libro.stock }}</li>
     </ul>
-    <img class="card-img-top img-fluid" [src]="libro.imagen" [style.width.px]="150" (mousemove)="getCoord($event) "height="10" alt="Imagen no encontrada">
-  </div>
-  <div class="text-center">
-    <button [disabled]="libro.cantidad <= 0" (click)="downCantidad(libro)">-</button>
-    {{ libro.cantidad }}
-    <button [disabled]="libro.cantidad >= libro.stock" (click)="upCantidad(libro)">+</button>
+    <img class="card-img-top img-fluid" [src]="libro.imagen" [style.width.px]="320" (mousemove)="getCoord($event) "height="10" alt="Imagen no encontrada">
+    <div class="text-center">
+      <button [disabled]="libro.cantidad <= 0" (click)="downCantidad(libro)">-</button>
+      <input type="text" [(ngModel)]="libro.cantidad" size="2">
+      <button [disabled]="libro.cantidad >= libro.stock" (click)="upCantidad(libro)">+</button>
+    </div>
   </div>
 </div>
 
