@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import{ Libro } from '../modelos/libromodel';
-import { LIBROS } from '../datos/mocks';
+import{ Libro } from '../../modelos/libromodel';
+import { LIBROS } from '../../datos/mocks';
 
 @Component({
   imports: [],
