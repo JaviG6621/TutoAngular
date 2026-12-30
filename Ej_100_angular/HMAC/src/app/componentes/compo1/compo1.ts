@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { LIBROS } from '../../datos/mocks';
 import { Libro } from '../../modelos/libromodel';
 
+
 @Component({
   imports: [],
   selector: 'app-compo1',

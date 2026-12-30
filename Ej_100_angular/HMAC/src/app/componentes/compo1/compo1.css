@@ -1,11 +1,3 @@
-p {
-    background-color: aqua;
-}
-
-h1 {
-    background-color: chocolate;
-}
-
-button {
-    background-color: blueviolet;
+.active-link {
+  color: orange;
 }

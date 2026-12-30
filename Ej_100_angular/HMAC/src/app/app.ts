@@ -1,17 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { LIBROS } from './datos/mocks';
 import { Libro } from './modelos/libromodel';
 
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App implements OnInit {
-  title = 'Routing';
-
-  ngOnInit(){}
+export class App {
+  title = 'Routing Desgraciado'
 }
