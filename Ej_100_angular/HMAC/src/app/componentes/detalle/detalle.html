@@ -5,3 +5,15 @@
     <dt>Titulo</dt><dd>{{ libro.titulo }}</dd>
     <dt>Autor</dt><dd>{{ libro.autor }}</dd>
 </dl>
+
+<ul class="nav">
+    <li class="nav-item">
+        <a class="nav-link active" routerLink="imagenes" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Imagenes</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" routerLink="opiniones" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Opiniones</a>
+    </li>
+</ul>
+
+
+<router-outlet></router-outlet>
